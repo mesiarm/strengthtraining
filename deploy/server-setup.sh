@@ -67,3 +67,6 @@ if [ ! -f /etc/nginx/sites-available/$DOMAIN ]; then
     certbot --nginx -d "$DOMAIN" --non-interactive --redirect
 fi
 systemctl reload php8.5-fpm
+
+# The automatic deploy (trening-deploy.sh) works as www-data, so it must own the app; .env stays root's.
+find . -path ./.env -prune -o -exec chown -h www-data:www-data {} +
