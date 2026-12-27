@@ -20,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Model::preventLazyLoading();
+        Model::preventLazyLoading(! $this->app->isProduction());
         Model::unguard();
     }
 }

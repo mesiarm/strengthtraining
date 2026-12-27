@@ -47,6 +47,20 @@ class User extends Authenticatable
         ];
     }
 
+    public function trainings()
+    {
+        return $this->hasMany(Training::class);
+    }
+
+    protected static function booted(): void
+    {
+        // Exercises restrict deletion of their training, so remove them first.
+        static::deleting(function (User $user) {
+            Exercise::whereIn('training_id', $user->trainings()->select('id'))->delete();
+            $user->trainings()->delete();
+        });
+    }
+
     /**
      * Get the user's initials
      */
